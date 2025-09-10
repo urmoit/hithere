@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Totally Legit Download</title>
+  <style>
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#111;color:#fff;display:grid;place-items:center}
+    .card{max-width:760px;padding:28px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));box-shadow:0 10px 30px rgba(0,0,0,0.6);text-align:center}
+    h1{margin:0 0 8px;font-size:28px}
+    p{margin:0 0 18px;color:rgba(255,255,255,0.75)}
+    .footer{margin-top:14px;color:#aaa;font-size:13px}
+    audio{margin-top:20px;display:none;width:100%}
+  </style>
+</head>
+<body>
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Your download is ready</h1>
+    <p>We are preparing your files. Please wait…</p>
+    <audio id="epic" controls autoplay loop>
+      <source src="epic.mp3" type="audio/mpeg">
+      Your browser does not support the audio element. <a href="epic.mp3" style="color:#8ad">Download the audio</a> instead.
+    </audio>
+    <div class="footer">please wait.</div>
+  </div>
+
+  <script>
+    // Show the audio player after 10 seconds
+    setTimeout(() => {
+      document.getElementById('epic').style.display = 'block';
+    }, 10000);
+  </script>
+</body>
+</html>
