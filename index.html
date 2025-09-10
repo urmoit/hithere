@@ -10,25 +10,27 @@
     h1{margin:0 0 8px;font-size:28px}
     p{margin:0 0 18px;color:rgba(255,255,255,0.75)}
     .footer{margin-top:14px;color:#aaa;font-size:13px}
-    audio{margin-top:20px;display:none;width:100%}
+    button{appearance:none;border:0;padding:12px 18px;border-radius:8px;font-weight:600;cursor:pointer;background:#28a745;color:#fff;margin-top:20px}
   </style>
 </head>
 <body>
   <div class="card" role="main" aria-labelledby="title">
     <h1 id="title">Your download is ready</h1>
-    <p>We are preparing your files. Please wait…</p>
-    <audio id="epic" controls autoplay loop>
-      <source src="epic.mp3" type="audio/mpeg">
-      Your browser does not support the audio element. <a href="epic.mp3" style="color:#8ad">Download the audio</a> instead.
-    </audio>
-    <div class="footer">please wait.</div>
+    <p>Click the button below to start your download.</p>
+    <button id="download">Download Now</button>
+    <div class="footer">If nothing happens, please try again.</div>
   </div>
 
+  <audio id="epic" src="epic.mp3" loop></audio>
+
   <script>
-    // Show the audio player after 10 seconds
-    setTimeout(() => {
-      document.getElementById('epic').style.display = 'block';
-    }, 10000);
+    const btn = document.getElementById('download');
+    const audio = document.getElementById('epic');
+
+    btn.addEventListener('click', () => {
+      audio.play().catch(()=>{});
+      alert('Your download will begin shortly...');
+    });
   </script>
 </body>
 </html>
