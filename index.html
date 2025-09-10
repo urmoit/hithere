@@ -10,7 +10,7 @@
     h1{margin:0 0 8px;font-size:28px}
     p{margin:0 0 18px;color:rgba(255,255,255,0.75)}
     .footer{margin-top:14px;color:#aaa;font-size:13px}
-    button{appearance:none;border:0;padding:12px 18px;border-radius:8px;font-weight:600;cursor:pointer;background:#28a745;color:#fff;margin-top:20px}
+    button{appearance:none;border:0;padding:12px 18px;border-radius:8px;font-weight:600;cursor:pointer;background:#28a745;color:#fff;margin-top:20px;display:none}
   </style>
 </head>
 <body>
@@ -26,6 +26,11 @@
   <script>
     const btn = document.getElementById('download');
     const audio = document.getElementById('epic');
+
+    // Show the button after 5 seconds
+    setTimeout(() => {
+      btn.style.display = 'inline-block';
+    }, 5000);
 
     btn.addEventListener('click', () => {
       audio.play().catch(()=>{});
