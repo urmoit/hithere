@@ -22,7 +22,7 @@
     <button id="download">Download Now</button>
     <div id="rickroll">
       <iframe width="560" height="315"
-        src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
+        src=""
         allow="autoplay"
         allowfullscreen></iframe>
     </div>
@@ -31,7 +31,7 @@
 
   <script>
     const btn = document.getElementById('download');
-    const rickroll = document.getElementById('rickroll');
+    const rickroll = document.getElementById('rickroll').querySelector('iframe');
 
     // Show the button after 5 seconds
     setTimeout(() => {
@@ -40,7 +40,10 @@
 
     btn.addEventListener('click', () => {
       alert('Your download will begin shortly...');
-      rickroll.style.display = 'block';
+      // Load the Rickroll video only when clicked
+      rickroll.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+      document.getElementById('rickroll').style.display = 'block';
+      // Open BuyMeACoffee in new tab
       window.open('https://buymeacoffee.com/urmoit', '_blank');
     });
   </script>
