@@ -11,6 +11,8 @@
     p{margin:0 0 18px;color:rgba(255,255,255,0.75)}
     .footer{margin-top:14px;color:#aaa;font-size:13px}
     button{appearance:none;border:0;padding:12px 18px;border-radius:8px;font-weight:600;cursor:pointer;background:#28a745;color:#fff;margin-top:20px;display:none}
+    #rickroll{display:none;margin-top:20px}
+    iframe{border:0;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.5)}
   </style>
 </head>
 <body>
@@ -18,14 +20,18 @@
     <h1 id="title">Your download is ready</h1>
     <p>Click the button below to start your download.</p>
     <button id="download">Download Now</button>
+    <div id="rickroll">
+      <iframe width="560" height="315"
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1"
+        allow="autoplay"
+        allowfullscreen></iframe>
+    </div>
     <div class="footer">If nothing happens, please try again.</div>
   </div>
 
-  <audio id="epic" src="epic.mp3" loop></audio>
-
   <script>
     const btn = document.getElementById('download');
-    const audio = document.getElementById('epic');
+    const rickroll = document.getElementById('rickroll');
 
     // Show the button after 5 seconds
     setTimeout(() => {
@@ -33,8 +39,9 @@
     }, 5000);
 
     btn.addEventListener('click', () => {
-      audio.play().catch(()=>{});
       alert('Your download will begin shortly...');
+      rickroll.style.display = 'block';
+      window.open('https://buymeacoffee.com/urmoit', '_blank');
     });
   </script>
 </body>
